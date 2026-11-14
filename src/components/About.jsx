@@ -56,7 +56,7 @@ export default function About() {
                   <div className="w-12 h-2 bg-black rounded-full mb-3" />
                   <img
                     src={stackImage}
-                    alt={personalInfo.name}
+                    alt="Brajesh Kumar — Java FullStack Developer, TAP Academy student"
                     className="w-full h-[calc(100%-20px)] rounded-xl object-cover object-top"
                   />
                 </div>
