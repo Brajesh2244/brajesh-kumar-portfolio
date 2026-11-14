@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://YOUR-SITE-URL/sitemap.xml
+Sitemap: https://my-portfolio-seven-teal-k006lqfw94.vercel.app/sitemap.xml

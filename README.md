@@ -5,7 +5,7 @@ A modern, high-performance developer portfolio showcasing full-stack Java and Re
 Built during the placement training program at [TAP Academy](https://thetapacademy.com/) (full-stack development, AI and augmented reality training).
 
 ## Live Site
-- **URL:** [https://YOUR-SITE-URL/](https://YOUR-SITE-URL/)
+- **URL:** [https://my-portfolio-seven-teal-k006lqfw94.vercel.app/](https://my-portfolio-seven-teal-k006lqfw94.vercel.app/)
 
 ## Tech Stack
 - **Framework & Runtime:** React 19, Vite
