@@ -1,4 +1,4 @@
-import { personalInfo, socialLinks, footerContent, academy } from '../data/portfolioData'
+import { personalInfo, socialLinks, footerContent } from '../data/portfolioData'
 
 const currentYear = new Date().getFullYear()
 
@@ -43,7 +43,7 @@ export default function Footer() {
 
       {/* Bottom row */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-end border-t border-white/10 pt-8">
-        {/* Column 1: Contact, Copyright, TAP Academy */}
+        {/* Column 1: Contact & Copyright */}
         <div className="space-y-2">
           <a
             href="#contact"
@@ -53,17 +53,6 @@ export default function Footer() {
           </a>
           <p className="text-white/60 text-[9px] md:text-[10px]">
             {footerContent.copyright}
-          </p>
-          <p className="text-white/60 text-[9px] md:text-[10px]">
-            Trained at{' '}
-            <a
-              href={academy.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-white"
-            >
-              {academy.name}
-            </a>
           </p>
         </div>
 
