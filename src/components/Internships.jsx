@@ -5,38 +5,47 @@ function InternshipCard({ intern, index }) {
     <div
       data-aos="fade-up"
       data-aos-delay={index * 150}
-      className="bg-black/20 backdrop-blur-md border border-white/10 rounded-3xl p-8 hover:scale-[1.02] transition-transform duration-300 flex flex-col justify-between"
+      className="bg-black/30 backdrop-blur-xl border border-white/15 rounded-3xl p-7 sm:p-10 shadow-2xl hover:border-white/30 transition-all duration-300 flex flex-col justify-between"
     >
       <div>
-        {/* Top Row */}
-        <div className="flex items-center justify-between gap-4">
-          <span className="font-mono text-white/60 text-xs uppercase tracking-wider">
+        {/* Top Row: Duration & Type Badge */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <span className="font-mono text-white/80 text-xs sm:text-sm tracking-wide bg-white/10 px-3.5 py-1 rounded-full border border-white/10 flex items-center gap-1.5">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             {intern.duration}
           </span>
-          <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-bold uppercase tracking-wider">
-            Internship
+          <span className="px-3 py-1 rounded-full bg-white text-black text-xs font-black uppercase tracking-wider shadow-sm">
+            {intern.type || 'Internship'}
           </span>
         </div>
 
         {/* Role & Organization */}
-        <h3 className="text-2xl font-black text-white mt-4 tracking-tight">
+        <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-white mt-6 tracking-tight">
           {intern.role}
         </h3>
-        <p className="uppercase text-red-200 text-sm font-bold tracking-wider mt-1">
-          {intern.organization}
+        <p className="text-red-200 text-sm sm:text-base font-bold tracking-wider mt-2 flex items-center gap-2 uppercase">
+          <span>{intern.organization}</span>
+          {intern.location && (
+            <>
+              <span className="text-white/40">•</span>
+              <span className="text-white/70 normal-case font-normal text-xs sm:text-sm">{intern.location}</span>
+            </>
+          )}
         </p>
 
-        {/* Skills Gained */}
+        {/* Key Responsibilities & Achievements */}
         {intern.skills && intern.skills.length > 0 && (
-          <div className="mt-5">
-            <span className="text-xs uppercase tracking-wider text-white/80 font-bold block mb-2">
-              Skills Gained:
+          <div className="mt-7">
+            <span className="text-xs uppercase tracking-wider text-white/80 font-bold block mb-3 font-mono">
+              Key Contributions & Technical Scope:
             </span>
-            <ul className="space-y-1.5 text-xs text-red-50">
+            <ul className="space-y-3">
               {intern.skills.map((skill, i) => (
-                <li key={i} className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-white/70 shrink-0" />
-                  <span>{skill}</span>
+                <li key={i} className="flex items-start gap-3">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white mt-2 shrink-0 shadow-[0_0_8px_rgba(255,255,255,0.9)]" />
+                  <span className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                    {skill}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -46,15 +55,15 @@ function InternshipCard({ intern, index }) {
 
       {/* Technologies Row */}
       {intern.tech && intern.tech.length > 0 && (
-        <div className="border-t border-white/15 pt-5 mt-6">
-          <span className="text-[10px] uppercase tracking-wider text-white/60 font-mono block mb-2">
-            Technologies:
+        <div className="border-t border-white/15 pt-6 mt-8">
+          <span className="text-xs uppercase tracking-wider text-white/70 font-mono block mb-3">
+            Core Technologies & Tools:
           </span>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 sm:gap-2.5">
             {intern.tech.map((t, idx) => (
               <span
                 key={idx}
-                className="text-[11px] font-mono px-2.5 py-1 bg-black/40 rounded-lg border border-white/10 text-white/90"
+                className="text-xs font-mono px-3 py-1.5 bg-black/40 hover:bg-black/60 rounded-lg border border-white/15 text-white/95 font-medium transition-colors shadow-sm"
               >
                 {t}
               </span>
@@ -70,6 +79,8 @@ export default function Internships() {
   if (!internshipsList || internshipsList.length === 0) {
     return null
   }
+
+  const isSingle = internshipsList.length === 1
 
   return (
     <section id="experience" className="bg-[#ff2a2a] pt-24 pb-32 px-6 md:px-12 relative overflow-hidden">
@@ -103,8 +114,8 @@ export default function Internships() {
           </p>
         </div>
 
-        {/* Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+        {/* Content Container (Centered if single item, responsive grid if multiple) */}
+        <div className={isSingle ? 'max-w-3xl mx-auto' : 'grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8'}>
           {internshipsList.map((intern, index) => (
             <InternshipCard key={index} intern={intern} index={index} />
           ))}

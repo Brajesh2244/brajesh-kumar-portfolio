@@ -84,6 +84,7 @@ export const technicalSkills = {
         { name: "Servlets & JSP" },
         { name: "Microservices" },
         { name: "Apache Kafka" },
+        { name: "Spring Security" },
       ],
     },
     {
@@ -121,9 +122,27 @@ export const internshipsList = [
   {
     organization: "Tap Academy",
     role: "Java Developer Intern",
-    duration: "April 2026 - Present",
-    skills: ["Core & Advanced Java", "RESTful API Development", "Client-Server Integration", "Query Optimization"],
-    tech: ["Java", "Spring Boot", "Hibernate", "JDBC", "MySQL", "React.js", "Spring AI"],
+    location: "Bengaluru, India",
+    duration: "April 2026 – Present",
+    type: "Internship",
+    skills: [
+      "Engineered full-stack web applications and high-throughput RESTful APIs using Core & Advanced Java, Spring Boot, Spring AI, Hibernate, and JDBC.",
+      "Built responsive, interactive user interfaces with React.js, JavaScript, and Tailwind CSS, seamlessly integrated with backend microservices.",
+      "Applied OOP principles, Collections Framework, Multithreading, and Java 8 features while optimizing MySQL relational database queries.",
+      "Maintained modular codebases, code reviews, and version control workflows using Git and GitHub following standard SDLC practices.",
+    ],
+    tech: [
+      "Java",
+      "Spring Boot",
+      "Spring AI",
+      "Hibernate",
+      "JDBC",
+      "MySQL",
+      "React.js",
+      "Tailwind CSS",
+      "RESTful APIs",
+      "Git & GitHub",
+    ],
   },
 ];
 
