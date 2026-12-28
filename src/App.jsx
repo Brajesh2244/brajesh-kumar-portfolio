@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import SplashCursor from './components/SplashCursor'
 import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
@@ -39,6 +40,7 @@ function App() {
         <Contact />
       </main>
       <Footer />
+      <Analytics />
     </>
   )
 }
